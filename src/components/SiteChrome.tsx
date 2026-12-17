@@ -71,10 +71,11 @@ export function Header() {
 export function Footer() {
   const isWide = useIsWide();
   const items = [
-    { label: `${shop.hours} rain or shine` },
-    { label: shop.city, href: links.map as Href },
+    { label: `Mon–Fri ${shop.hours}, rain or shine` },
+    { label: shop.address, href: links.map as Href },
     { label: shop.phoneDisplay, href: links.call as Href },
     { label: 'WhatsApp', href: links.whatsapp() as Href },
+    { label: 'Instagram', href: shop.instagram as Href },
   ];
   return (
     <View style={styles.footer} role="contentinfo">

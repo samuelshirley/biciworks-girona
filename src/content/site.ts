@@ -7,20 +7,21 @@ export const shop = {
   owner: 'Rasmus',
   city: 'Girona',
   hours: '9–5',
-  hoursLong: '9–5, rain or shine',
-  // TODO: real street address
-  address: 'Street address coming soon, Girona',
-  // TODO: real numbers. Use international format without spaces for links.
-  phoneDisplay: '+34 000 000 000',
-  phoneLink: '+34000000000',
-  whatsappNumber: '34000000000',
-  // TODO: real map query once the address is known
-  mapQuery: 'Girona, Spain',
+  hoursLong: 'Mon–Fri 9–5, rain or shine',
+  address: 'Carrer Gaspar i Casal, 2, 17001 Girona',
+  // Numbers from the shop's public listings (Instagram / Google).
+  phoneDisplay: '+34 672 98 37 85',
+  phoneLink: '+34672983785',
+  whatsappNumber: '34672983785',
+  email: 'biciworksgirona@gmail.com',
+  instagram: 'https://www.instagram.com/biciworksgirona',
+  mapQuery: 'BiciWorks Girona, Carrer Gaspar i Casal 2, 17001 Girona',
   domain: 'biciworksgirona.com',
 } as const;
 
 export const links = {
   call: `tel:${shop.phoneLink}`,
+  email: `mailto:${shop.email}`,
   whatsapp: (text?: string) =>
     `https://wa.me/${shop.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`,
   map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.mapQuery)}`,

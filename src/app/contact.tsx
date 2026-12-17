@@ -32,6 +32,7 @@ export default function Contact() {
               <Detail label="Hours" value={shop.hoursLong} />
               <Detail label="Location" value={shop.address} />
               <Detail label="Phone" value={shop.phoneDisplay} />
+              <Detail label="Email" value={shop.email} />
             </View>
 
             <View style={styles.buttonRow}>
