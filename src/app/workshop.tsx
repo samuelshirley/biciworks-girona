@@ -3,15 +3,12 @@ import { View } from 'react-native';
 import { Page } from '../components/Page';
 import { BookBand, PageIntro, Section } from '../components/Sections';
 import { Body, Gallery, Heading, useIsWide } from '../components/ui';
-import { shop, workshop } from '../content/site';
+import { workshop } from '../content/site';
 
 export default function Workshop() {
   const isWide = useIsWide();
   return (
-    <Page
-      title="Workshop"
-      path="/workshop"
-      description={`${shop.owner}'s bike workshop in ${shop.city}: building, fixing and fine-tuning bikes, with the coffee always on.`}>
+    <Page path="/workshop">
       <PageIntro label="01 / Workshop" title={workshop.intro} />
 
       <Section>

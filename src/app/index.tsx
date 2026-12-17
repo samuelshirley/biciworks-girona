@@ -27,10 +27,7 @@ export default function Home() {
   );
 
   return (
-    <Page
-      title=""
-      path="/"
-      description={`${shop.owner}’s bike workshop in ${shop.city}: building, fixing and fine-tuning bikes at ${shop.address}. Coffee’s always on.`}>
+    <Page path="/">
       {/* Hero */}
       {isWide ? (
         <View style={[styles.hero, { height: Math.min(Math.max(height * 0.88, 640), 900) }]}>

@@ -10,10 +10,7 @@ export default function SocialRides() {
   const isWide = useIsWide();
   const rides = socialRides.upcoming;
   return (
-    <Page
-      title="Social Rides"
-      path="/social-rides"
-      description={`Sunday rides from ${shop.name} in ${shop.city}. Every Sunday ride starts with a good cup of coffee.`}>
+    <Page path="/social-rides">
       <PageIntro label="03 / Social Rides" title={`“${socialRides.intro} ${socialRides.body}”`} />
 
       {rides.length ? (

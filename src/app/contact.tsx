@@ -14,10 +14,7 @@ export default function Contact() {
   const isWide = useIsWide();
 
   return (
-    <Page
-      title="Contact"
-      path="/contact"
-      description={`Get in touch with ${shop.name} in ${shop.city}: call, WhatsApp or drop by ${shop.address}. Coffee’s always on.`}>
+    <Page path="/contact">
       <PageIntro label={`04 / ${contact.title}`} title={contact.intro} />
 
       <Container style={{ paddingVertical: isWide ? 96 : 56 }}>

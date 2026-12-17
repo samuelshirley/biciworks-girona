@@ -6,7 +6,7 @@ import { Body, Button, Container, Eyebrow, Heading, Photo, useIsWide } from '../
 export default function NotFound() {
   const isWide = useIsWide();
   return (
-    <Page title="Page not found" path="/404" description="This page doesn't exist.">
+    <Page path="/404">
       <Container style={{ paddingVertical: isWide ? 112 : 56 }}>
         <View style={{ flexDirection: isWide ? 'row' : 'column', gap: isWide ? 64 : 32, alignItems: isWide ? 'center' : 'stretch' }}>
           <View style={{ flex: 1 }}>

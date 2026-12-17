@@ -1,0 +1,33 @@
+{
+  "siteUrl": "https://www.biciworksgirona.com",
+  "siteName": "BiciWorks Girona",
+  "image": "/og.jpg",
+  "imageAlt": "Rasmus in the BiciWorks workshop in Girona",
+  "pages": {
+    "/": {
+      "title": "BiciWorks Girona · Bike workshop, service & custom builds",
+      "description": "Rasmus’s bike workshop in Girona: building, fixing and fine-tuning bikes at Carrer Gaspar i Casal, 2. Coffee’s always on."
+    },
+    "/workshop": {
+      "title": "Workshop · BiciWorks Girona",
+      "description": "Rasmus’s bike workshop in Girona: building, fixing and fine-tuning bikes, with the coffee always on."
+    },
+    "/custom-bikes": {
+      "title": "Custom Bikes · BiciWorks Girona",
+      "description": "Custom bike builds at BiciWorks in Girona. Every custom build starts with a good cup of coffee."
+    },
+    "/social-rides": {
+      "title": "Social Rides · BiciWorks Girona",
+      "description": "Sunday rides from BiciWorks in Girona. Every Sunday ride starts with a good cup of coffee."
+    },
+    "/contact": {
+      "title": "Contact · BiciWorks Girona",
+      "description": "Get in touch with BiciWorks in Girona: call, WhatsApp or drop by Carrer Gaspar i Casal, 2. Coffee’s always on."
+    },
+    "/404": {
+      "title": "Page not found · BiciWorks Girona",
+      "description": "This page doesn’t exist. The workshop is still open, and the coffee’s still on.",
+      "noindex": true
+    }
+  }
+}
