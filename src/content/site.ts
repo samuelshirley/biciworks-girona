@@ -1,5 +1,4 @@
 // Single source of truth for shop details and page copy.
-// Copy is adapted from the BiciWorks website brief (launch post and Rasmus's own words).
 
 import type { ImageSource } from 'expo-image';
 
@@ -68,100 +67,121 @@ const img = {
 };
 export const images = img;
 
+// Copy follows "Rasmus Bike Shop Website Wireframe & Copy Specification" (Drive),
+// mapped onto the brief's five pages.
+export const statements = {
+  customBuild: 'Every custom build starts with a good cup of coffee.',
+  sundayRide: 'Every Sunday ride starts with a good cup of coffee.',
+  sundaySession: 'Every Sunday session ends with a good craft beer!',
+};
+
 export const home = {
-  intro:
-    'A workshop for Girona’s riders. Road, gravel, MTB and beyond, whether it’s a quick fix or a full rebuild.',
+  hero:
+    'I’m Rasmus, and this is where I spend most of my time building, fixing and fine-tuning bikes. Come by, tell me what you’ve got in mind and let’s figure it out over a coffee.',
+  heroCta: 'Give me a call',
+  heroSub: 'Or better yet, swing by the workshop. Coffee’s always on.',
   sections: [
     {
       href: '/workshop',
       title: 'Workshop',
-      body: 'Service, tuning, repairs and upgrades.',
+      body: 'Building, fixing and fine-tuning bikes.',
       image: img.truing,
       alt: 'Rasmus checking a wheel in the workshop',
     },
     {
       href: '/custom-bikes',
       title: 'Custom Bikes',
-      body: 'World-class builds with Belle Cycles, ENVE and CeramicSpeed.',
+      body: statements.customBuild,
       image: img.belleWall,
       alt: 'A white Belle Cycles custom build with ENVE wheels against a graffiti wall',
     },
     {
       href: '/social-rides',
       title: 'Social Rides',
-      body: 'Monthly gravel and MTB rides to the brewery and back.',
+      body: statements.sundayRide,
       image: img.sundayRide,
       alt: 'Rasmus leading a group gravel ride',
     },
   ],
   rasmus: {
     title: 'Meet Rasmus',
-    body:
-      'I’ve been riding bikes since I was seven, starting with MTB and road. Originally from Denmark, I’ve been a pro mechanic since 2013 and have been living, working and riding in Girona for six years now.',
-    quote:
-      'Ultimately, I want to help keep riders riding. Whether that’s a quick fix, full service, upgraded parts, maintenance tips or even just route ideas.',
+    headline: 'Professional mechanic since 2013. Danish roots, Girona workshop.',
+    chapters: [
+      {
+        number: '01',
+        title: 'The roots',
+        meta: 'Denmark, 2013–present',
+        body:
+          'My name is Rasmus. I’ve been working with bikes professionally since 2013, but my relationship with cycling goes back much further. Growing up racing juniors in Denmark, I spent the warmer months on the road and the winters on the mountain bike. These days, when I’m not working at the shop, you’ll find me riding pretty much anything with two wheels.',
+      },
+      {
+        number: '02',
+        title: 'Girona & the shop',
+        meta: '2019–present',
+        body:
+          'In 2019, I moved to Girona, a place that quickly became home. Eventually, I decided to turn a long-time dream into reality and open my own bike shop. A place where I could do what I love, work on all kinds of bikes and bring a little more of the cycling community together.',
+      },
+    ],
   },
 };
 
 export const workshop = {
   title: 'Workshop',
-  intro:
-    'Unbeatable workshop service for Girona’s cycling community. Road, gravel, MTB and beyond, whether it’s a quick fix or a full rebuild.',
-  body:
-    'Flawless enough for WorldTour pros, and welcoming to any rider and any bike, in a way that’s not intimidating in the slightest.',
-  services: [
-    'Service & tuning',
-    'Repairs & quick fixes',
-    'Full rebuilds',
-    'Upgrades & parts',
-    'Tyres, tubes, nutrition & ride essentials',
-  ],
-  book: 'Book your bike in via email or WhatsApp, or swing by the workshop any time.',
+  intro: 'Building, fixing and fine-tuning bikes.',
+  craftTitle: 'Variety, people & coffee',
+  craft:
+    'For me, one of the best things about being a bike mechanic is the variety. I enjoy getting stuck into a challenging build just as much as finding a creative solution to a tricky mechanical problem. No two projects are quite the same, and that’s exactly how I like it. But just as important as the bikes are the people behind them. I love getting to know my customers, catching up with familiar faces and meeting new ones.',
+  vibe:
+    'I wanted the shop to be more than just a workshop. Somewhere you can bring your bike, ask questions, share a coffee or simply drop by for a chat. And speaking of coffee, every custom build starts with one. Always served black, of course. I’m from Jutland, after all.',
+  closing:
+    'Whether you’ve got a tricky bike problem, an idea for a custom build or just fancy a chat, you’re always welcome to stop by.',
   gallery: [
     { source: img.truing, alt: 'Rasmus checking a wheel' },
     { source: img.wheel, alt: 'Rasmus looking through the rear wheel of a bike' },
     { source: img.rotor, alt: 'Rasmus fitting a disc rotor to an ENVE wheel' },
     { source: img.detail, alt: 'Close-up of Rasmus working on a Campagnolo crank' },
     { source: img.spin, alt: 'Rasmus spinning a wheel in the stand' },
-    { source: img.cassette, alt: 'Close-up of a cassette' },
+    { source: img.coffee, alt: 'Black coffee being poured in the workshop' },
   ] satisfies GalleryImage[],
 };
 
 export const customBikes = {
   title: 'Custom Bikes',
-  intro: 'World-class custom builds, one bike at a time. Quality, not volume.',
+  intro: statements.customBuild,
   body:
-    'From the clean, classy look of a classic road bike to a techy MTB, or something super complex and unusual. Every custom build starts with a good cup of coffee.',
-  partnersTitle: 'Built with',
-  partners: ['Belle Cycles', 'ENVE', 'CeramicSpeed'],
-  cta: 'Got a dream build brewing? Let’s talk it through.',
+    'I enjoy getting stuck into a challenging build. No two projects are quite the same, and that’s exactly how I like it.',
+  cta: 'Whether you’ve got your new dream-build brewing or just want to bounce an idea around, I’m always up for a chat.',
   gallery: [
     { source: img.belleWall, alt: 'White Belle Cycles road bike with ENVE wheels against a graffiti wall' },
     { source: img.belleFront, alt: 'ENVE stem and Chris King headset on a white Belle frame' },
     { source: img.colnago, alt: 'Colnago road bike with ENVE wheels in front of a patterned wall' },
     { source: img.belleDetail, alt: 'Belle Cycles DiscR frame details' },
     { source: img.mtb, alt: 'Rocky Mountain full-suspension MTB against a graffiti wall' },
-    { source: img.shopfront, alt: 'A custom build in the BiciWorks shop window' },
+    { source: img.cassette, alt: 'Close-up of a cassette' },
   ] satisfies GalleryImage[],
 };
 
 export const socialRides = {
   title: 'Social Rides',
-  intro: 'Once a month we ride out to Dos Kiwis Brewing in Rupià, and back.',
-  body:
-    'Gravel or MTB, all riders welcome. Every ride starts with a good cup of coffee and ends with a good craft beer.',
+  intro: statements.sundayRide,
+  body: statements.sundaySession,
   // Add upcoming rides here, newest last. Leave empty to show the "ask us" note.
   upcoming: [] as { date: string; title: string; note?: string }[],
-  noRides: 'Dates for the next ride go out on Instagram and WhatsApp. Message us to get on the list.',
   gallery: [
     { source: img.sundayRide, alt: 'Rasmus leading a group gravel ride' },
     { source: img.shadowRide, alt: 'Shadow of a rider on the road' },
-    { source: img.coffee, alt: 'Black coffee being poured before a ride' },
+    { source: img.shopfrontRasmus, alt: 'Rasmus sitting outside the BiciWorks shop window' },
   ] satisfies GalleryImage[],
 };
 
 export const contact = {
-  title: 'Contact',
-  intro: 'Book your bike in via email or WhatsApp, or swing by the workshop any time.',
+  title: 'Get in touch',
+  intro:
+    'Whether you’ve got your new dream-build brewing, a bike that’s giving you trouble or just want to bounce an idea around, I’m always up for a chat.',
+  detailsTitle: 'Drop by or reach out',
+  details:
+    'Rain or shine, I’m in the shop from 9–5. Coffee’s on, so swing by for a chat. Not in Girona? Give me a call or drop me a message on WhatsApp.',
   formTitle: 'Send a message',
+  formIntro:
+    'Tell me a little about what you’re looking for, what kind of riding you do or what you’ve got in mind. We can take it from there and figure things out together. I love talking bikes, sharing ideas and finding solutions to whatever comes through the workshop door.',
 };

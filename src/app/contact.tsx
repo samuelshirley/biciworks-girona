@@ -6,7 +6,7 @@ import { Link, type Href } from 'expo-router';
 import { MapEmbed } from '../components/MapEmbed';
 import { Page } from '../components/Page';
 import { PageIntro } from '../components/Sections';
-import { Button, Container, Heading, useIsWide } from '../components/ui';
+import { Body, Button, Container, Heading, useIsWide } from '../components/ui';
 import { contact, links, shop } from '../content/site';
 import { colors, fonts } from '../theme';
 
@@ -17,12 +17,14 @@ export default function Contact() {
     <Page
       title="Contact"
       path="/contact"
-      description={`Book your bike in at ${shop.name} ${shop.city}: email, WhatsApp or drop by ${shop.address}.`}>
-      <PageIntro label="04 / Contact" title={contact.intro} />
+      description={`Get in touch with ${shop.name} in ${shop.city}: call, WhatsApp or drop by ${shop.address}. Coffee’s always on.`}>
+      <PageIntro label={`04 / ${contact.title}`} title={contact.intro} />
 
       <Container style={{ paddingVertical: isWide ? 96 : 56 }}>
         <View style={[styles.split, !isWide && styles.stack]}>
           <View style={isWide ? styles.splitItem : null}>
+            <Heading level={3}>{contact.detailsTitle}</Heading>
+            <Body style={{ marginTop: 16, marginBottom: 28 }}>{contact.details}</Body>
             <View style={styles.detailList}>
               <Detail label="Address" value={shop.address} href={links.map} />
               <Detail label="Phone" value={shop.phoneDisplay} href={links.call} />
@@ -31,13 +33,14 @@ export default function Contact() {
             </View>
 
             <View style={styles.buttonRow}>
-              <Button href={links.whatsapp()} label="WhatsApp" external />
-              <Button href={links.call} label="Call" variant="outline" />
+              <Button href={links.call} label="Call now" />
+              <Button href={links.whatsapp()} label="Message on WhatsApp" variant="outline" external />
             </View>
           </View>
 
           <View style={[isWide ? styles.splitItem : null, styles.formCard]}>
             <Heading level={3}>{contact.formTitle}</Heading>
+            <Body style={{ marginTop: 12, fontSize: 16, lineHeight: 26 }}>{contact.formIntro}</Body>
             <ContactForm />
           </View>
         </View>

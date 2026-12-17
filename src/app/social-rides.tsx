@@ -13,9 +13,10 @@ export default function SocialRides() {
     <Page
       title="Social Rides"
       path="/social-rides"
-      description={`Monthly social gravel and MTB rides from ${shop.name} in ${shop.city} to Dos Kiwis Brewing in Rupià. All riders welcome.`}>
-      <PageIntro label="03 / Social Rides" title={socialRides.intro} body={socialRides.body} />
+      description={`Sunday rides from ${shop.name} in ${shop.city}. Every Sunday ride starts with a good cup of coffee.`}>
+      <PageIntro label="03 / Social Rides" title={`“${socialRides.intro} ${socialRides.body}”`} />
 
+      {rides.length ? (
       <Section>
         <View style={[{ gap: 40 }, isWide && { flexDirection: 'row' }]}>
           <View style={isWide ? { flex: 1 } : null}>
@@ -23,8 +24,7 @@ export default function SocialRides() {
             <Heading>Next rides</Heading>
           </View>
           <View style={[isWide ? { flex: 1.4 } : null, styles.list]}>
-            {rides.length ? (
-              rides.map((r) => (
+            {rides.map((r) => (
                 <View key={r.date + r.title} style={styles.ride}>
                   <Text style={styles.rideDate}>{r.date}</Text>
                   <View style={{ flex: 1 }}>
@@ -32,19 +32,17 @@ export default function SocialRides() {
                     {r.note ? <Body style={{ fontSize: 15 }}>{r.note}</Body> : null}
                   </View>
                 </View>
-              ))
-            ) : (
-              <Body style={{ paddingVertical: 20 }}>{socialRides.noRides}</Body>
-            )}
+              ))}
           </View>
         </View>
       </Section>
+      ) : null}
 
       <Section tone="surface">
         <Gallery images={socialRides.gallery} />
       </Section>
 
-      <BookBand text="Want in on the next one?" cta="Follow on Instagram" href={shop.instagram} />
+      <BookBand text="Not in Girona? Give me a call or drop me a message on WhatsApp." cta="Instagram" href={shop.instagram} />
     </Page>
   );
 }

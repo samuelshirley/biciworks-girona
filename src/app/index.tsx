@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 
 import { Page } from '../components/Page';
 import { Body, Button, Container, Eyebrow, Heading, Photo, StatementBand, useIsWide } from '../components/ui';
-import { home, images, links, shop } from '../content/site';
+import { home, images, links, shop, statements } from '../content/site';
 import { colors, fonts } from '../theme';
 
 const fullLogo = require('../../assets/brand/logo-full-light.png');
@@ -23,13 +23,14 @@ export default function Home() {
         contentFit="contain"
         style={{ width: isWide ? 520 : '100%', aspectRatio: 1200 / 270 }}
       />
-      <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: isWide ? 26 : 21 }]}>
-        {home.intro}
+      <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: isWide ? 24 : 20 }]}>
+        “{home.hero}”
       </Text>
       <View style={styles.buttonRow}>
-        <Button href="/contact" label="Book your bike in" />
+        <Button href={links.call} label={home.heroCta} />
         <Button href={links.whatsapp()} label="WhatsApp" variant="outlineLight" external />
       </View>
+      <Text style={styles.heroSub}>{home.heroSub}</Text>
     </>
   );
 
@@ -37,7 +38,7 @@ export default function Home() {
     <Page
       title=""
       path="/"
-      description={`BiciWorks Girona: bike workshop, service & tuning and custom builds at ${shop.address}. Road, gravel, MTB and beyond.`}>
+      description={`${shop.owner}’s bike workshop in ${shop.city}: building, fixing and fine-tuning bikes at ${shop.address}. Coffee’s always on.`}>
       {/* Hero */}
       {isWide ? (
         <View style={[styles.hero, { height: Math.min(Math.max(height * 0.88, 640), 900) }]}>
@@ -85,7 +86,6 @@ export default function Home() {
 
       {/* What we do */}
       <Container style={{ paddingVertical: pad }}>
-        <Eyebrow>What we do</Eyebrow>
         <View style={[styles.tiles, !isWide && { flexDirection: 'column' }]}>
           {home.sections.map((s, i) => (
             <Link key={s.href} href={s.href as Href} asChild>
@@ -100,7 +100,7 @@ export default function Home() {
         </View>
       </Container>
 
-      <StatementBand text={`“${home.rasmus.quote}”`} />
+      <StatementBand text={`“${statements.customBuild}”`} />
 
       {/* Meet Rasmus */}
       <Container style={{ paddingVertical: pad }}>
@@ -109,13 +109,22 @@ export default function Home() {
             source={images.wrenching}
             alt="Rasmus working on an Argonaut in the stand"
             position="right"
-            style={[isWide ? styles.splitItem : null, { minHeight: isWide ? 520 : 300 }]}
+            style={[isWide ? styles.splitItem : null, { minHeight: isWide ? 640 : 300 }]}
           />
           <View style={[isWide ? styles.splitItem : null, { justifyContent: 'center' }]}>
             <Eyebrow>{home.rasmus.title}</Eyebrow>
-            <Heading>Pro mechanic since 2013.</Heading>
-            <Body style={{ marginTop: 20, marginBottom: 28 }}>{home.rasmus.body}</Body>
-            <Button href="/workshop" label="The workshop" variant="text" />
+            <Heading>{home.rasmus.headline}</Heading>
+            {home.rasmus.chapters.map((c) => (
+              <View key={c.number} style={{ marginTop: 32 }}>
+                <Text style={styles.chapterMeta}>
+                  {c.number} / {c.title} · {c.meta}
+                </Text>
+                <Body>{c.body}</Body>
+              </View>
+            ))}
+            <View style={{ marginTop: 28 }}>
+              <Button href="/workshop" label="The workshop" variant="text" />
+            </View>
           </View>
         </View>
       </Container>
@@ -146,6 +155,15 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     marginTop: 36,
     maxWidth: 520,
+  },
+  heroSub: { fontFamily: fonts.body, fontSize: 16, color: colors.onDarkMuted, marginTop: 18 },
+  chapterMeta: {
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.muted,
+    marginBottom: 8,
   },
   buttonRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 32 },
   infoRow: { flexDirection: 'row', gap: 32, paddingVertical: 28 },
