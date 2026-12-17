@@ -72,27 +72,69 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-// No backend: each button hands the message to the visitor's email app or WhatsApp, pre-filled.
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+// "Send message" emails the shop inbox via /api/contact; WhatsApp opens a pre-filled chat.
 function ContactForm() {
   const [name, setName] = useState('');
   const [reply, setReply] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [status, setStatus] = useState<Status>('idle');
+  const [company, setCompany] = useState(''); // honeypot, hidden from people
 
-  const send = (via: 'email' | 'whatsapp') => {
+  const validate = () => {
     if (!name.trim() || !message.trim()) {
       setError('Add your name and a few words about your bike or project.');
-      return;
+      return false;
     }
     setError('');
-    const text = `Hi Rasmus, it's ${name.trim()}${reply.trim() ? ` (${reply.trim()})` : ''}.\n\n${message.trim()}`;
-    if (via === 'whatsapp') {
-      Linking.openURL(links.whatsapp(text));
-    } else {
-      const subject = `Bike enquiry from ${name.trim()}`;
-      Linking.openURL(`${links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`);
+    return true;
+  };
+
+  const sendEmail = async () => {
+    if (!validate() || status === 'sending') return;
+    setStatus('sending');
+    const replyTo = reply.trim();
+    try {
+      const res = await fetch(links.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: name.trim(), contact: replyTo, message: message.trim(), company }),
+      });
+      if (!res.ok) throw new Error('send failed');
+      setStatus('sent');
+    } catch {
+      setStatus('error');
     }
   };
+
+  const sendWhatsApp = () => {
+    if (!validate()) return;
+    const text = `Hi Rasmus, it's ${name.trim()}${reply.trim() ? ` (${reply.trim()})` : ''}.\n\n${message.trim()}`;
+    Linking.openURL(links.whatsapp(text));
+  };
+
+  if (status === 'sent') {
+    return (
+      <View style={styles.sentBox} role="status" aria-live="polite">
+        <Text style={styles.sentTitle}>Message sent. Cheers, {name.trim().split(' ')[0]}!</Text>
+        <Text style={styles.sentBody}>
+          Rasmus will get back to you soon. If it's urgent, give him a call or swing by the workshop.
+        </Text>
+        <Pressable
+          onPress={() => {
+            setStatus('idle');
+            setMessage('');
+          }}
+          role="button">
+          <Text style={styles.sentLink}>Send another message</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  const sending = status === 'sending';
 
   return (
     <View style={{ marginTop: 24, gap: 14 }}>
@@ -104,22 +146,31 @@ function ContactForm() {
         onChangeText={setMessage}
         multiline
       />
+      <View style={styles.honeypot} aria-hidden>
+        <TextInput value={company} onChangeText={setCompany} tabIndex={-1} autoComplete="off" />
+      </View>
       {error ? <Text style={styles.error}>{error}</Text> : null}
+      {status === 'error' ? (
+        <Text style={styles.error} role="alert">
+          That didn't go through. Try again, or send it on WhatsApp instead.
+        </Text>
+      ) : null}
       <View style={styles.submitRow}>
         <Pressable
-          onPress={() => send('email')}
+          onPress={sendEmail}
+          disabled={sending}
           role="button"
-          style={({ pressed }) => [styles.submit, pressed && { opacity: 0.85 }]}>
-          <Text style={styles.submitLabel}>Send by email</Text>
+          aria-busy={sending}
+          style={({ pressed }) => [styles.submit, (pressed || sending) && { opacity: 0.7 }]}>
+          <Text style={styles.submitLabel}>{sending ? 'Sending…' : 'Send message'}</Text>
         </Pressable>
         <Pressable
-          onPress={() => send('whatsapp')}
+          onPress={sendWhatsApp}
           role="button"
           style={({ pressed }) => [styles.submit, styles.submitAlt, pressed && { opacity: 0.85 }]}>
           <Text style={[styles.submitLabel, { color: colors.ink }]}>Send on WhatsApp</Text>
         </Pressable>
       </View>
-      <Text style={styles.hint}>Opens your email app or WhatsApp with the message ready to go.</Text>
     </View>
   );
 }
@@ -196,5 +247,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   submitLabel: { fontFamily: fonts.bodyBold, color: colors.paper, fontSize: 16 },
+  honeypot: { position: 'absolute', left: -10000, width: 1, height: 1, overflow: 'hidden' },
+  sentBox: {
+    marginTop: 24,
+    padding: 24,
+    borderRadius: 6,
+    backgroundColor: colors.paper,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.accent,
+    gap: 10,
+  },
+  sentTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.ink },
+  sentBody: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.inkSoft },
+  sentLink: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent, marginTop: 4 },
   hint: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, textAlign: 'center' },
 });

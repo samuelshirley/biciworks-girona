@@ -21,3 +21,11 @@ npm run build      # static export to dist/
 - `src/theme.ts`: colours, fonts, layout.
 
 Photos are placeholders (`PhotoPlaceholder`) until the real images arrive.
+
+## Contact form email
+
+`api/contact.ts` is a Vercel Function that emails biciworksgirona@gmail.com through [Resend](https://resend.com), sending from `website@biciworksgirona.com` (the domain must be verified in Resend). It needs `RESEND_API_KEY` on the Vercel project; set it without exposing it with:
+
+```bash
+bash scripts/set-resend-key.sh
+```

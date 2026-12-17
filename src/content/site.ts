@@ -22,6 +22,8 @@ export const shop = {
 export const links = {
   call: `tel:${shop.phoneLink}`,
   email: `mailto:${shop.email}`,
+  // Vercel Function (api/contact.ts) that emails the shop inbox through Resend.
+  formEndpoint: '/api/contact',
   whatsapp: (text?: string) =>
     `https://wa.me/${shop.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`,
   map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.mapQuery)}`,
