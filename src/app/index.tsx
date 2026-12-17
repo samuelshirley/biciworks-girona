@@ -8,8 +8,6 @@ import { Body, Button, Container, Eyebrow, Heading, Photo, StatementBand, useIsW
 import { home, images, links, shop, statements } from '../content/site';
 import { colors, fonts } from '../theme';
 
-const fullLogo = require('../../assets/brand/logo-full-light.png');
-
 export default function Home() {
   const isWide = useIsWide();
   const { height } = useWindowDimensions();
@@ -17,12 +15,6 @@ export default function Home() {
 
   const heroCopy = (
     <>
-      <Image
-        source={fullLogo}
-        alt="BiciWorks: Service & Tuning, Custom Builds, Girona, Catalonia"
-        contentFit="contain"
-        style={{ width: isWide ? 520 : '100%', aspectRatio: 1200 / 270 }}
-      />
       <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: isWide ? 24 : 20 }]}>
         “{home.hero}”
       </Text>
@@ -153,7 +145,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.display,
     color: colors.onDark,
     lineHeight: 34,
-    marginTop: 36,
     maxWidth: 520,
   },
   heroSub: { fontFamily: fonts.body, fontSize: 16, color: colors.onDarkMuted, marginTop: 18 },
