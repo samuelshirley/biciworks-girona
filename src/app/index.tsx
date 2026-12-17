@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Page } from '../components/Page';
 import {
@@ -14,39 +16,71 @@ import {
 import { home, links, shop, statements } from '../content/site';
 import { colors, fonts } from '../theme';
 
+const heroImage = require('../../assets/images/hero-rasmus.jpg');
+
+function HeroCopy({ size }: { size: number }) {
+  return (
+    <>
+      <Eyebrow color={colors.paperDeep}>Bike workshop · {shop.city}</Eyebrow>
+      <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: size, lineHeight: size * 1.22 }]}>
+        {home.hero}
+      </Text>
+      <View style={{ marginTop: 32 }}>
+        <Button href={links.call} label={home.heroCta} />
+      </View>
+      <Text style={styles.heroSub}>{home.heroSub}</Text>
+    </>
+  );
+}
+
 export default function Home() {
   const isWide = useIsWide();
+  const { height } = useWindowDimensions();
 
   return (
     <Page
       title=""
       path="/"
       description={`${shop.owner}'s bike workshop in ${shop.city}. Custom builds, repairs and fine-tuning, with the coffee always on. Open ${shop.hoursLong}.`}>
-      {/* Hero: full-width B/W photo of Rasmus in the workshop, copy on top */}
-      <View style={[styles.hero, { minHeight: isWide ? 640 : 560 }]}>
-        <PhotoPlaceholder
-          dark
-          caption="Rasmus in the workshop (black and white, full width)"
-          style={[StyleSheet.absoluteFill, { alignItems: 'flex-end', justifyContent: 'flex-start' }]}
-        />
-        <View style={styles.heroScrim} />
-        <Container style={styles.heroContent}>
-          <Eyebrow color={colors.paperDeep}>Bike workshop · {shop.city}</Eyebrow>
-          <Text
-            role="heading"
-            aria-level={1}
-            style={[
-              styles.heroText,
-              { fontSize: isWide ? 44 : 28, lineHeight: (isWide ? 44 : 28) * 1.22 },
-            ]}>
-            {home.hero}
-          </Text>
-          <View style={{ marginTop: 32 }}>
-            <Button href={links.call} label={home.heroCta} />
-          </View>
-          <Text style={styles.heroSub}>{home.heroSub}</Text>
-        </Container>
-      </View>
+      {/* Hero: B/W photo of Rasmus in the workshop with the intro on top */}
+      {isWide ? (
+        <View style={[styles.hero, { height: Math.min(Math.max(height * 0.86, 620), 860) }]}>
+          <Image
+            source={heroImage}
+            alt="Rasmus sitting on the workbench in the BiciWorks workshop with a coffee"
+            contentFit="cover"
+            contentPosition={{ left: '62%', top: '35%' }}
+            style={StyleSheet.absoluteFill}
+            priority="high"
+          />
+          <LinearGradient
+            colors={['rgba(20,17,15,0.92)', 'rgba(20,17,15,0.55)', 'rgba(20,17,15,0)']}
+            locations={[0, 0.45, 0.78]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <Container style={styles.heroContent}>
+            <View style={{ maxWidth: 520 }}>
+              <HeroCopy size={38} />
+            </View>
+          </Container>
+        </View>
+      ) : (
+        <View style={{ backgroundColor: colors.ink }}>
+          <Image
+            source={heroImage}
+            alt="Rasmus sitting on the workbench in the BiciWorks workshop with a coffee"
+            contentFit="cover"
+            contentPosition={{ left: '55%', top: '30%' }}
+            style={{ width: '100%', aspectRatio: 4 / 3 }}
+            priority="high"
+          />
+          <Container style={{ paddingTop: 32, paddingBottom: 56 }}>
+            <HeroCopy size={26} />
+          </Container>
+        </View>
+      )}
 
       <StatementBand text={statements.customBuild} tone="accent" />
 
@@ -82,12 +116,8 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  hero: { justifyContent: 'flex-end', backgroundColor: colors.ink },
-  heroScrim: {
-    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
-    backgroundColor: 'rgba(20,17,15,0.45)',
-  },
-  heroContent: { paddingTop: 120, paddingBottom: 72 },
+  hero: { justifyContent: 'center', backgroundColor: colors.ink, overflow: 'hidden' },
+  heroContent: { paddingVertical: 72 },
   heroText: {
     fontFamily: fonts.display,
     color: colors.paper,
