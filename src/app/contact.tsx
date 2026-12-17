@@ -72,21 +72,26 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-// Until a form backend is chosen, "Send" opens WhatsApp with the message pre-filled.
+// No backend: each button hands the message to the visitor's email app or WhatsApp, pre-filled.
 function ContactForm() {
   const [name, setName] = useState('');
   const [reply, setReply] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  const send = () => {
+  const send = (via: 'email' | 'whatsapp') => {
     if (!name.trim() || !message.trim()) {
       setError('Add your name and a few words about your bike or project.');
       return;
     }
     setError('');
     const text = `Hi Rasmus, it's ${name.trim()}${reply.trim() ? ` (${reply.trim()})` : ''}.\n\n${message.trim()}`;
-    Linking.openURL(links.whatsapp(text));
+    if (via === 'whatsapp') {
+      Linking.openURL(links.whatsapp(text));
+    } else {
+      const subject = `Bike enquiry from ${name.trim()}`;
+      Linking.openURL(`${links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`);
+    }
   };
 
   return (
@@ -100,13 +105,21 @@ function ContactForm() {
         multiline
       />
       {error ? <Text style={styles.error}>{error}</Text> : null}
-      <Pressable
-        onPress={send}
-        role="button"
-        style={({ pressed }) => [styles.submit, pressed && { opacity: 0.85 }]}>
-        <Text style={styles.submitLabel}>Send message</Text>
-      </Pressable>
-      <Text style={styles.hint}>Opens WhatsApp with your message ready to go.</Text>
+      <View style={styles.submitRow}>
+        <Pressable
+          onPress={() => send('email')}
+          role="button"
+          style={({ pressed }) => [styles.submit, pressed && { opacity: 0.85 }]}>
+          <Text style={styles.submitLabel}>Send by email</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => send('whatsapp')}
+          role="button"
+          style={({ pressed }) => [styles.submit, styles.submitAlt, pressed && { opacity: 0.85 }]}>
+          <Text style={[styles.submitLabel, { color: colors.ink }]}>Send on WhatsApp</Text>
+        </Pressable>
+      </View>
+      <Text style={styles.hint}>Opens your email app or WhatsApp with the message ready to go.</Text>
     </View>
   );
 }
@@ -172,12 +185,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   error: { fontFamily: fonts.bodyMedium, color: colors.accentDark, fontSize: 14 },
+  submitRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 6 },
+  submitAlt: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: colors.ink },
   submit: {
+    flexGrow: 1,
+    flexBasis: 180,
     backgroundColor: colors.ink,
     borderRadius: 999,
     paddingVertical: 15,
     alignItems: 'center',
-    marginTop: 6,
   },
   submitLabel: { fontFamily: fonts.bodyBold, color: colors.paper, fontSize: 16 },
   hint: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, textAlign: 'center' },
