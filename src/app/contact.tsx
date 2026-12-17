@@ -24,10 +24,10 @@ export default function Contact() {
 
       <Container style={{ paddingBottom: isWide ? 72 : 48 }}>
         <Photo
-          source={require('../../assets/images/wheel-truing.jpg')}
-          alt="Rasmus truing a wheel at the workbench"
+          source={require('../../assets/images/shopfront-rasmus.jpg')}
+          alt="Rasmus sitting outside the BiciWorks shop window in Girona"
           style={{ aspectRatio: isWide ? 21 / 8 : 4 / 3 }}
-          position="top"
+          position="center"
         />
       </Container>
 

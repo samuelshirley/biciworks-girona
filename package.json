@@ -30,7 +30,7 @@
     "web": "expo start --web",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "build": "expo export --platform web",
+    "build": "expo export --platform web && cp dist/+not-found.html dist/404.html",
     "typecheck": "tsc --noEmit"
   },
   "private": true
