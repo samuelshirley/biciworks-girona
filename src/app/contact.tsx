@@ -17,7 +17,7 @@ export default function Contact() {
       description={`Call, WhatsApp or drop by ${shop.name} in ${shop.city}. Open ${shop.hoursLong}. Custom builds, repairs and bike chats welcome.`}>
       <Container style={{ paddingTop: isWide ? 112 : 64, paddingBottom: isWide ? 72 : 48 }}>
         <Eyebrow>{contact.title}</Eyebrow>
-        <Heading level={1} style={{ maxWidth: 900 }}>
+        <Heading level={1} style={[{ maxWidth: 900 }, !isWide && { fontSize: 28, lineHeight: 35 }]}>
           {contact.intro}
         </Heading>
       </Container>
@@ -33,7 +33,7 @@ export default function Contact() {
 
       <Container style={{ paddingBottom: isWide ? 112 : 72 }}>
         <View style={[styles.split, !isWide && styles.stack]}>
-          <View style={styles.splitItem}>
+          <View style={(isWide ? styles.splitItem : null)}>
             <Heading level={3}>{contact.detailsTitle}</Heading>
             <Body style={{ marginTop: 16 }}>{contact.details}</Body>
 
@@ -50,7 +50,7 @@ export default function Contact() {
             </View>
           </View>
 
-          <View style={[styles.splitItem, styles.formCard]}>
+          <View style={[(isWide ? styles.splitItem : null), styles.formCard]}>
             <Heading level={3}>{contact.formTitle}</Heading>
             <Body style={{ marginTop: 12, fontSize: 16, lineHeight: 26 }}>{contact.formIntro}</Body>
             <ContactForm />
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   formCard: {
     backgroundColor: colors.white,
     borderRadius: 6,
-    padding: 32,
+    padding: 24,
     borderWidth: 1,
     borderColor: colors.line,
   },

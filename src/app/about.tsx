@@ -40,13 +40,13 @@ export default function About() {
                 !isWide && styles.stack,
                 isWide && photoFirst && { flexDirection: 'row-reverse' },
               ]}>
-              <View style={[styles.splitItem, { justifyContent: 'center' }]}>
+              <View style={[(isWide ? styles.splitItem : null), { justifyContent: 'center' }]}>
                 <Text style={styles.chapterNumber}>{chapter.number}</Text>
                 <Heading>{chapter.title}</Heading>
                 <Text style={styles.meta}>{chapter.meta}</Text>
                 <Body>{chapter.body}</Body>
               </View>
-              <Photo source={chapter.photo} alt={chapter.photoAlt} style={[styles.splitItem, { minHeight: isWide ? 560 : 420 }]} />
+              <Photo source={chapter.photo} alt={chapter.photoAlt} style={[(isWide ? styles.splitItem : null), { minHeight: isWide ? 560 : 420 }]} />
             </View>
           </Container>
         );

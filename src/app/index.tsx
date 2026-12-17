@@ -91,9 +91,9 @@ export default function Home() {
             source={require('../../assets/images/rasmus-wrenching.jpg')}
             alt="Rasmus working on an Argonaut in the stand"
             position="right"
-            style={[styles.splitItem, { minHeight: isWide ? 480 : 300 }]}
+            style={[(isWide ? styles.splitItem : null), { minHeight: isWide ? 480 : 300 }]}
           />
-          <View style={[styles.splitItem, { justifyContent: 'center' }]}>
+          <View style={[(isWide ? styles.splitItem : null), { justifyContent: 'center' }]}>
             <Eyebrow>{home.meetTitle}</Eyebrow>
             <Heading>Professional mechanic since 2013.</Heading>
             <Body style={{ marginTop: 16, marginBottom: 24 }}>{home.meetBody}</Body>
@@ -106,7 +106,7 @@ export default function Home() {
       <View style={{ backgroundColor: colors.ink, paddingVertical: isWide ? 112 : 72 }}>
         <Container>
           <View style={[styles.split, !isWide && styles.stack, { alignItems: isWide ? 'center' : 'stretch' }]}>
-            <View style={styles.splitItem}>
+            <View style={(isWide ? styles.splitItem : null)}>
               <Eyebrow color={colors.paperDeep}>Sunday sessions</Eyebrow>
               <Text style={[styles.sunday, { fontSize: isWide ? 38 : 26, lineHeight: (isWide ? 38 : 26) * 1.25 }]}>
                 {statements.sundayRide}
@@ -125,7 +125,7 @@ export default function Home() {
             <Photo
               source={require('../../assets/images/sunday-ride.jpg')}
               alt="Rasmus leading a group gravel ride"
-              style={[styles.splitItem, { minHeight: isWide ? 620 : 420 }]}
+              style={[(isWide ? styles.splitItem : null), { minHeight: isWide ? 620 : 420 }]}
             />
           </View>
         </Container>
