@@ -12,6 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import type { GalleryImage } from '../content/site';
 import { colors, fonts, layout } from '../theme';
 
 export function useIsWide() {
@@ -23,7 +24,8 @@ export function Container({ children, style }: { children: ReactNode; style?: St
   return <View style={[styles.container, style]}>{children}</View>;
 }
 
-export function Eyebrow({ children, color = colors.accent }: { children: ReactNode; color?: string }) {
+/** Small mono label above headings, e.g. "01 / Workshop". */
+export function Eyebrow({ children, color = colors.inkSoft }: { children: ReactNode; color?: string }) {
   return <Text style={[styles.eyebrow, { color }]}>{children}</Text>;
 }
 
@@ -37,12 +39,12 @@ export function Heading({
   style?: StyleProp<TextStyle>;
 }) {
   const isWide = useIsWide();
-  const size = level === 1 ? (isWide ? 56 : 38) : level === 2 ? (isWide ? 40 : 30) : 24;
+  const size = level === 1 ? (isWide ? 64 : 40) : level === 2 ? (isWide ? 44 : 32) : isWide ? 26 : 22;
   return (
     <Text
       role="heading"
       aria-level={level}
-      style={[styles.heading, { fontSize: size, lineHeight: size * 1.12 }, style]}>
+      style={[styles.heading, { fontSize: size, lineHeight: size * 1.08 }, style]}>
       {children}
     </Text>
   );
@@ -52,7 +54,7 @@ export function Body({ children, style }: { children: ReactNode; style?: StylePr
   return <Text style={[styles.body, style]}>{children}</Text>;
 }
 
-type ButtonVariant = 'primary' | 'light' | 'outline' | 'text';
+type ButtonVariant = 'primary' | 'dark' | 'outline' | 'outlineLight' | 'text';
 
 export function Button({
   href,
@@ -67,9 +69,7 @@ export function Button({
 }) {
   return (
     <Link href={href} asChild target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
-      <Pressable
-        role="link"
-        style={StyleSheet.flatten([styles.button, buttonVariants[variant]])}>
+      <Pressable role="link" style={StyleSheet.flatten([styles.button, buttonVariants[variant]])}>
         <Text style={[styles.buttonLabel, buttonLabelVariants[variant]]}>
           {label}
           {variant === 'text' ? '  →' : ''}
@@ -92,45 +92,67 @@ export function Photo({
 }) {
   return (
     <View style={[styles.photoFrame, style]}>
-      <Image source={source} alt={alt} contentFit="cover" contentPosition={position} style={StyleSheet.absoluteFill} transition={200} />
+      <Image
+        source={source}
+        alt={alt}
+        contentFit="cover"
+        contentPosition={position}
+        style={StyleSheet.absoluteFill}
+        transition={200}
+      />
     </View>
   );
 }
 
-/** Stand-in for photography until the real images arrive. */
-export function PhotoPlaceholder({
-  caption,
-  style,
-  dark,
-}: {
-  caption: string;
-  style?: StyleProp<ViewStyle>;
-  dark?: boolean;
-}) {
-  return (
-    <View
-      role="img"
-      aria-label={caption}
-      style={[styles.photo, dark && { backgroundColor: '#2A2622', borderColor: '#3A342E' }, style]}>
-      <Text style={[styles.photoLabel, dark && { color: '#9A9086' }]}>Photo: {caption}</Text>
-    </View>
-  );
-}
-
-/** Full-width band with one big quote. */
-export function StatementBand({ text, tone = 'dark' }: { text: string; tone?: 'dark' | 'accent' | 'paper' }) {
+/** Simple image grid: 3 columns on desktop, 2 on mobile, portrait crops. */
+export function Gallery({ images }: { images: GalleryImage[] }) {
   const isWide = useIsWide();
-  const bg = tone === 'dark' ? colors.ink : tone === 'accent' ? colors.accent : colors.paperDeep;
-  const fg = tone === 'paper' ? colors.ink : colors.paper;
+  const cols = isWide ? 3 : 2;
+  const gap = isWide ? 12 : 8;
   return (
-    <View style={{ backgroundColor: bg, paddingVertical: isWide ? 96 : 64 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
+      {images.map((image) => (
+        <Photo
+          key={image.alt}
+          source={image.source}
+          alt={image.alt}
+          style={{
+            width: `calc((100% - ${gap * (cols - 1)}px) / ${cols})` as unknown as number,
+            aspectRatio: 4 / 5,
+            minHeight: 0,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+/** The brand's segmented rule line, used as a section divider. */
+export function Rule({ light, style }: { light?: boolean; style?: StyleProp<ViewStyle> }) {
+  return (
+    <Image
+      source={light ? require('../../assets/brand/rule-light.png') : require('../../assets/brand/rule-dark.png')}
+      alt=""
+      contentFit="fill"
+      style={[{ width: '100%', height: 10 }, style as object]}
+    />
+  );
+}
+
+/** Full-width band with one big line of text. */
+export function StatementBand({ text, tone = 'dark' }: { text: string; tone?: 'dark' | 'accent' }) {
+  const isWide = useIsWide();
+  const bg = tone === 'dark' ? colors.ink : colors.accent;
+  const fg = tone === 'dark' ? colors.onDark : colors.ink;
+  return (
+    <View style={{ backgroundColor: bg, paddingVertical: isWide ? 112 : 72 }}>
       <Container>
         <Text
           style={[
             styles.statement,
-            { color: fg, fontSize: isWide ? 44 : 28, lineHeight: (isWide ? 44 : 28) * 1.2 },
+            { color: fg, fontSize: isWide ? 44 : 28, lineHeight: (isWide ? 44 : 28) * 1.15 },
           ]}>
-          “{text}”
+          {text}
         </Text>
       </Container>
     </View>
@@ -145,11 +167,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.gutter,
   },
   eyebrow: {
-    fontFamily: fonts.bodyBold,
+    fontFamily: fonts.mono,
     fontSize: 13,
-    letterSpacing: 2,
+    letterSpacing: 1.5,
     textTransform: 'uppercase',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   heading: {
     fontFamily: fonts.display,
@@ -158,62 +180,48 @@ const styles = StyleSheet.create({
   },
   body: {
     fontFamily: fonts.body,
-    fontSize: 18,
-    lineHeight: 29,
+    fontSize: 17,
+    lineHeight: 28,
     color: colors.inkSoft,
   },
   button: {
     alignSelf: 'flex-start',
-    paddingVertical: 15,
-    paddingHorizontal: 26,
-    borderRadius: 999,
-    borderWidth: 1.5,
+    paddingVertical: 14,
+    paddingHorizontal: 22,
+    borderRadius: 2,
+    borderWidth: 1,
     borderColor: 'transparent',
   },
   buttonLabel: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 16,
-  },
-  photo: {
-    backgroundColor: colors.paperDeep,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-    minHeight: 320,
+    fontFamily: fonts.mono,
+    fontSize: 14,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
   },
   photoFrame: {
     minHeight: 320,
-    borderRadius: 4,
     overflow: 'hidden',
     backgroundColor: colors.paperDeep,
   },
-  photoLabel: {
-    fontFamily: fonts.bodyMedium,
-    fontSize: 14,
-    color: colors.muted,
-    textAlign: 'center',
-  },
   statement: {
-    fontFamily: fonts.displayItalic,
-    textAlign: 'center',
-    maxWidth: 900,
-    alignSelf: 'center',
+    fontFamily: fonts.display,
+    maxWidth: 980,
+    letterSpacing: -0.3,
   },
 });
 
 const buttonVariants: Record<ButtonVariant, ViewStyle> = {
   primary: { backgroundColor: colors.accent },
-  light: { backgroundColor: colors.paper },
+  dark: { backgroundColor: colors.ink },
   outline: { borderColor: colors.ink },
-  text: { paddingHorizontal: 0, paddingVertical: 6, borderRadius: 0 },
+  outlineLight: { borderColor: colors.onDark },
+  text: { paddingHorizontal: 0, paddingVertical: 6 },
 };
 
 const buttonLabelVariants: Record<ButtonVariant, TextStyle> = {
-  primary: { color: colors.white },
-  light: { color: colors.ink },
+  primary: { color: colors.ink },
+  dark: { color: colors.onDark },
   outline: { color: colors.ink },
-  text: { color: colors.accent },
+  outlineLight: { color: colors.onDark },
+  text: { color: colors.ink, textDecorationLine: 'underline', textDecorationColor: colors.accent },
 };

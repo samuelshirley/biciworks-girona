@@ -1,25 +1,31 @@
+// BiciWorks brand (Curv visual guide): monochrome with an orange accent.
 export const colors = {
-  paper: '#F3EEE6', // warm off-white, like a workshop wall
-  paperDeep: '#E8E0D3',
-  ink: '#1C1916', // espresso black
-  inkSoft: '#4A443D',
-  muted: '#7A7168',
-  accent: '#B8542B', // rust / terracotta, a nod to Girona's old town
-  accentDark: '#8F3F1E',
-  line: '#D6CCBD',
+  paper: '#EEEEEE', // page background
+  paperDeep: '#E2E2E2',
+  surface: '#F3F3F3',
+  ink: '#231F20', // brand near-black
+  inkSoft: '#404040', // brand dark grey
+  muted: '#6E6E6E',
+  line: '#D6D6D6',
+  accent: '#FFAB00', // brand orange: fills and highlights, always with ink text
+  onDark: '#F3F3F3',
+  onDarkMuted: '#A8A8A8',
   white: '#FFFFFF',
 };
 
+// Primary: PP Model Sans (Pangram Pangram). Secondary: Open Sans.
 export const fonts = {
-  display: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_400Regular_Italic',
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodyBold: 'Inter_600SemiBold',
+  display: 'PPModelSans-Light',
+  displayBook: 'PPModelSans-Book',
+  displayMedium: 'PPModelSans-Medium',
+  mono: 'PPModelMono-Light',
+  body: 'OpenSans_400Regular',
+  bodyMedium: 'OpenSans_500Medium',
+  bodyBold: 'OpenSans_600SemiBold',
 };
 
 export const layout = {
-  maxWidth: 1160,
+  maxWidth: 1200,
   gutter: 24,
   wide: 860, // breakpoint for two-column layouts
 };

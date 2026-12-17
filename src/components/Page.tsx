@@ -17,7 +17,7 @@ export function Page({
   path: string;
   children: ReactNode;
 }) {
-  const fullTitle = title ? `${title} · ${shop.name} ${shop.city}` : `${shop.name} · Bike workshop in ${shop.city}`;
+  const fullTitle = title ? `${title} · ${shop.name} Girona` : `${shop.name} Girona · Bike workshop, service & custom builds`;
   const url = `https://${shop.domain}${path}`;
   return (
     <>

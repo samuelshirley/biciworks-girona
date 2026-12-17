@@ -1,52 +1,48 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Link, type Href } from 'expo-router';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Page } from '../components/Page';
-import {
-  Body,
-  Button,
-  Container,
-  Eyebrow,
-  Heading,
-  Photo,
-  StatementBand,
-  useIsWide,
-} from '../components/ui';
-import { home, links, shop, statements } from '../content/site';
+import { Body, Button, Container, Eyebrow, Heading, Photo, StatementBand, useIsWide } from '../components/ui';
+import { home, images, links, shop } from '../content/site';
 import { colors, fonts } from '../theme';
 
-const heroImage = require('../../assets/images/hero-rasmus.jpg');
-
-function HeroCopy({ size }: { size: number }) {
-  return (
-    <>
-      <Eyebrow color={colors.paperDeep}>Bike workshop · {shop.city}</Eyebrow>
-      <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: size, lineHeight: size * 1.22 }]}>
-        {home.hero}
-      </Text>
-      <View style={{ marginTop: 32 }}>
-        <Button href={links.call} label={home.heroCta} />
-      </View>
-      <Text style={styles.heroSub}>{home.heroSub}</Text>
-    </>
-  );
-}
+const fullLogo = require('../../assets/brand/logo-full-light.png');
 
 export default function Home() {
   const isWide = useIsWide();
   const { height } = useWindowDimensions();
+  const pad = isWide ? 112 : 72;
+
+  const heroCopy = (
+    <>
+      <Image
+        source={fullLogo}
+        alt="BiciWorks: Service & Tuning, Custom Builds, Girona, Catalonia"
+        contentFit="contain"
+        style={{ width: isWide ? 520 : '100%', aspectRatio: 1200 / 270 }}
+      />
+      <Text role="heading" aria-level={1} style={[styles.heroText, { fontSize: isWide ? 26 : 21 }]}>
+        {home.intro}
+      </Text>
+      <View style={styles.buttonRow}>
+        <Button href="/contact" label="Book your bike in" />
+        <Button href={links.whatsapp()} label="WhatsApp" variant="outlineLight" external />
+      </View>
+    </>
+  );
 
   return (
     <Page
       title=""
       path="/"
-      description={`${shop.owner}'s bike workshop in ${shop.city}. Custom builds, repairs and fine-tuning, with the coffee always on. Open ${shop.hoursLong}.`}>
-      {/* Hero: B/W photo of Rasmus in the workshop with the intro on top */}
+      description={`BiciWorks Girona: bike workshop, service & tuning and custom builds at ${shop.address}. Road, gravel, MTB and beyond.`}>
+      {/* Hero */}
       {isWide ? (
-        <View style={[styles.hero, { height: Math.min(Math.max(height * 0.86, 620), 860) }]}>
+        <View style={[styles.hero, { height: Math.min(Math.max(height * 0.88, 640), 900) }]}>
           <Image
-            source={heroImage}
+            source={images.hero}
             alt="Rasmus sitting on the workbench in the BiciWorks workshop with a coffee"
             contentFit="cover"
             contentPosition={{ left: '62%', top: '35%' }}
@@ -54,107 +50,124 @@ export default function Home() {
             priority="high"
           />
           <LinearGradient
-            colors={['rgba(20,17,15,0.92)', 'rgba(20,17,15,0.55)', 'rgba(20,17,15,0)']}
-            locations={[0, 0.45, 0.78]}
+            colors={['rgba(35,31,32,0.94)', 'rgba(35,31,32,0.6)', 'rgba(35,31,32,0)']}
+            locations={[0, 0.45, 0.8]}
             start={{ x: 0, y: 0.5 }}
             end={{ x: 1, y: 0.5 }}
             style={StyleSheet.absoluteFill}
           />
-          <Container style={styles.heroContent}>
-            <View style={{ maxWidth: 520 }}>
-              <HeroCopy size={38} />
-            </View>
+          <Container style={{ paddingVertical: 72 }}>
+            <View style={{ maxWidth: 560 }}>{heroCopy}</View>
           </Container>
         </View>
       ) : (
         <View style={{ backgroundColor: colors.ink }}>
           <Image
-            source={heroImage}
+            source={images.hero}
             alt="Rasmus sitting on the workbench in the BiciWorks workshop with a coffee"
             contentFit="cover"
             contentPosition={{ left: '55%', top: '30%' }}
             style={{ width: '100%', aspectRatio: 4 / 3 }}
             priority="high"
           />
-          <Container style={{ paddingTop: 32, paddingBottom: 56 }}>
-            <HeroCopy size={26} />
-          </Container>
+          <Container style={{ paddingTop: 32, paddingBottom: 56 }}>{heroCopy}</Container>
         </View>
       )}
 
-      <StatementBand text={statements.customBuild} tone="accent" />
+      {/* Location and hours, right up front */}
+      <View style={{ backgroundColor: colors.accent }}>
+        <Container style={[styles.infoRow, !isWide && { flexDirection: 'column', gap: 20 }]}>
+          <InfoItem label="Find us" value={shop.address} href={links.map} />
+          <InfoItem label="Open" value={shop.hoursShort} />
+          <InfoItem label="Call / WhatsApp" value={shop.phoneDisplay} href={links.call} />
+        </Container>
+      </View>
 
-      {/* Meet Rasmus */}
-      <Container style={{ paddingVertical: isWide ? 112 : 72 }}>
-        <View style={[styles.split, !isWide && styles.stack]}>
-          <Photo
-            source={require('../../assets/images/rasmus-wrenching.jpg')}
-            alt="Rasmus working on an Argonaut in the stand"
-            position="right"
-            style={[(isWide ? styles.splitItem : null), { minHeight: isWide ? 480 : 300 }]}
-          />
-          <View style={[(isWide ? styles.splitItem : null), { justifyContent: 'center' }]}>
-            <Eyebrow>{home.meetTitle}</Eyebrow>
-            <Heading>Professional mechanic since 2013.</Heading>
-            <Body style={{ marginTop: 16, marginBottom: 24 }}>{home.meetBody}</Body>
-            <Button href="/about" label={home.meetCta} variant="text" />
-          </View>
+      {/* What we do */}
+      <Container style={{ paddingVertical: pad }}>
+        <Eyebrow>What we do</Eyebrow>
+        <View style={[styles.tiles, !isWide && { flexDirection: 'column' }]}>
+          {home.sections.map((s, i) => (
+            <Link key={s.href} href={s.href as Href} asChild>
+              <Pressable style={isWide ? { flex: 1 } : undefined} role="link" aria-label={s.title}>
+                <Photo source={s.image} alt={s.alt} style={{ aspectRatio: 4 / 5, minHeight: 0 }} />
+                <Text style={styles.tileNumber}>0{i + 1}</Text>
+                <Heading level={3}>{s.title}</Heading>
+                <Body style={{ marginTop: 6, fontSize: 16, lineHeight: 25 }}>{s.body}</Body>
+              </Pressable>
+            </Link>
+          ))}
         </View>
       </Container>
 
-      {/* Community / Sunday sessions */}
-      <View style={{ backgroundColor: colors.ink, paddingVertical: isWide ? 112 : 72 }}>
-        <Container>
-          <View style={[styles.split, !isWide && styles.stack, { alignItems: isWide ? 'center' : 'stretch' }]}>
-            <View style={(isWide ? styles.splitItem : null)}>
-              <Eyebrow color={colors.paperDeep}>Sunday sessions</Eyebrow>
-              <Text style={[styles.sunday, { fontSize: isWide ? 38 : 26, lineHeight: (isWide ? 38 : 26) * 1.25 }]}>
-                {statements.sundayRide}
-                {'\n'}
-                <Text style={{ color: colors.accent }}>{statements.sundaySession}</Text>
-              </Text>
-              <View style={{ marginTop: 36 }}>
-                <Button
-                  href={links.whatsapp('Hi Rasmus, can I join the Sunday ride?')}
-                  label="Ask about the next ride"
-                  variant="light"
-                  external
-                />
-              </View>
-            </View>
-            <Photo
-              source={require('../../assets/images/sunday-ride.jpg')}
-              alt="Rasmus leading a group gravel ride"
-              style={[(isWide ? styles.splitItem : null), { minHeight: isWide ? 620 : 420 }]}
-            />
+      <StatementBand text={`“${home.rasmus.quote}”`} />
+
+      {/* Meet Rasmus */}
+      <Container style={{ paddingVertical: pad }}>
+        <View style={[styles.split, !isWide && styles.stack]}>
+          <Photo
+            source={images.wrenching}
+            alt="Rasmus working on an Argonaut in the stand"
+            position="right"
+            style={[isWide ? styles.splitItem : null, { minHeight: isWide ? 520 : 300 }]}
+          />
+          <View style={[isWide ? styles.splitItem : null, { justifyContent: 'center' }]}>
+            <Eyebrow>{home.rasmus.title}</Eyebrow>
+            <Heading>Pro mechanic since 2013.</Heading>
+            <Body style={{ marginTop: 20, marginBottom: 28 }}>{home.rasmus.body}</Body>
+            <Button href="/workshop" label="The workshop" variant="text" />
           </View>
-        </Container>
-      </View>
+        </View>
+      </Container>
     </Page>
+  );
+}
+
+function InfoItem({ label, value, href }: { label: string; value: string; href?: string }) {
+  return (
+    <View style={{ flex: 1 }}>
+      <Text style={styles.infoLabel}>{label}</Text>
+      {href ? (
+        <Link href={href as Href} style={styles.infoValue} target={href.startsWith('http') ? '_blank' : undefined}>
+          {value}
+        </Link>
+      ) : (
+        <Text style={styles.infoValue}>{value}</Text>
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   hero: { justifyContent: 'center', backgroundColor: colors.ink, overflow: 'hidden' },
-  heroContent: { paddingVertical: 72 },
   heroText: {
     fontFamily: fonts.display,
-    color: colors.paper,
-    maxWidth: 860,
-    letterSpacing: -0.3,
+    color: colors.onDark,
+    lineHeight: 34,
+    marginTop: 36,
+    maxWidth: 520,
   },
-  heroSub: {
-    fontFamily: fonts.body,
-    fontSize: 17,
-    color: colors.paperDeep,
-    marginTop: 18,
+  buttonRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 32 },
+  infoRow: { flexDirection: 'row', gap: 32, paddingVertical: 28 },
+  infoLabel: {
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.ink,
+    opacity: 0.75,
+    marginBottom: 4,
+  },
+  infoValue: { fontFamily: fonts.displayBook, fontSize: 18, color: colors.ink },
+  tiles: { flexDirection: 'row', gap: 24, rowGap: 48 },
+  tileNumber: {
+    fontFamily: fonts.mono,
+    fontSize: 13,
+    color: colors.muted,
+    marginTop: 16,
+    marginBottom: 4,
   },
   split: { flexDirection: 'row', gap: 64 },
   stack: { flexDirection: 'column', gap: 32 },
   splitItem: { flex: 1 },
-  sunday: {
-    fontFamily: fonts.displayItalic,
-    color: colors.paper,
-    maxWidth: 900,
-  },
 });

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
+
+import { Link, type Href } from 'expo-router';
 
 import { MapEmbed } from '../components/MapEmbed';
 import { Page } from '../components/Page';
-import { Body, Button, Container, Eyebrow, Heading, Photo, useIsWide } from '../components/ui';
+import { PageIntro } from '../components/Sections';
+import { Button, Container, Heading, useIsWide } from '../components/ui';
 import { contact, links, shop } from '../content/site';
 import { colors, fonts } from '../theme';
 
@@ -14,45 +17,27 @@ export default function Contact() {
     <Page
       title="Contact"
       path="/contact"
-      description={`Call, WhatsApp or drop by ${shop.name} in ${shop.city}. Open ${shop.hoursLong}. Custom builds, repairs and bike chats welcome.`}>
-      <Container style={{ paddingTop: isWide ? 112 : 64, paddingBottom: isWide ? 72 : 48 }}>
-        <Eyebrow>{contact.title}</Eyebrow>
-        <Heading level={1} style={[{ maxWidth: 900 }, !isWide && { fontSize: 28, lineHeight: 35 }]}>
-          {contact.intro}
-        </Heading>
-      </Container>
+      description={`Book your bike in at ${shop.name} ${shop.city}: email, WhatsApp or drop by ${shop.address}.`}>
+      <PageIntro label="04 / Contact" title={contact.intro} />
 
-      <Container style={{ paddingBottom: isWide ? 72 : 48 }}>
-        <Photo
-          source={require('../../assets/images/shopfront-rasmus.jpg')}
-          alt="Rasmus sitting outside the BiciWorks shop window in Girona"
-          style={{ aspectRatio: isWide ? 21 / 8 : 4 / 3 }}
-          position="center"
-        />
-      </Container>
-
-      <Container style={{ paddingBottom: isWide ? 112 : 72 }}>
+      <Container style={{ paddingVertical: isWide ? 96 : 56 }}>
         <View style={[styles.split, !isWide && styles.stack]}>
-          <View style={(isWide ? styles.splitItem : null)}>
-            <Heading level={3}>{contact.detailsTitle}</Heading>
-            <Body style={{ marginTop: 16 }}>{contact.details}</Body>
-
+          <View style={isWide ? styles.splitItem : null}>
             <View style={styles.detailList}>
-              <Detail label="Hours" value={shop.hoursLong} />
-              <Detail label="Location" value={shop.address} />
-              <Detail label="Phone" value={shop.phoneDisplay} />
-              <Detail label="Email" value={shop.email} />
+              <Detail label="Address" value={shop.address} href={links.map} />
+              <Detail label="Phone" value={shop.phoneDisplay} href={links.call} />
+              <Detail label="Email" value={shop.email} href={links.email} />
+              <Detail label="Hours" value={shop.hours.map((h) => `${h.days}: ${h.time}`).join('\n')} />
             </View>
 
             <View style={styles.buttonRow}>
-              <Button href={links.call} label="Call now" />
-              <Button href={links.whatsapp()} label="Message on WhatsApp" variant="outline" external />
+              <Button href={links.whatsapp()} label="WhatsApp" external />
+              <Button href={links.call} label="Call" variant="outline" />
             </View>
           </View>
 
-          <View style={[(isWide ? styles.splitItem : null), styles.formCard]}>
+          <View style={[isWide ? styles.splitItem : null, styles.formCard]}>
             <Heading level={3}>{contact.formTitle}</Heading>
-            <Body style={{ marginTop: 12, fontSize: 16, lineHeight: 26 }}>{contact.formIntro}</Body>
             <ContactForm />
           </View>
         </View>
@@ -63,11 +48,17 @@ export default function Contact() {
   );
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
+function Detail({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
     <View style={styles.detail}>
       <Text style={styles.detailLabel}>{label}</Text>
-      <Text style={styles.detailValue}>{value}</Text>
+      {href ? (
+        <Link href={href as Href} style={styles.detailValue} target={href.startsWith('http') ? '_blank' : undefined}>
+          {value}
+        </Link>
+      ) : (
+        <Text style={styles.detailValue}>{value}</Text>
+      )}
     </View>
   );
 }
@@ -205,21 +196,29 @@ const styles = StyleSheet.create({
   split: { flexDirection: 'row', gap: 64 },
   stack: { flexDirection: 'column', gap: 48 },
   splitItem: { flex: 1 },
-  detailList: { marginTop: 28, borderTopWidth: 1, borderTopColor: colors.line },
+  detailList: { borderTopWidth: 1, borderTopColor: colors.line },
   detail: {
     flexDirection: 'row',
-    paddingVertical: 14,
+    paddingVertical: 18,
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
     gap: 16,
   },
-  detailLabel: { width: 90, fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
-  detailValue: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: colors.inkSoft },
+  detailLabel: {
+    width: 76,
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.muted,
+    paddingTop: 3,
+  },
+  detailValue: { flex: 1, fontFamily: fonts.displayBook, fontSize: 17, lineHeight: 26, color: colors.ink, overflowWrap: 'anywhere' } as TextStyle,
   buttonRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 28 },
   formCard: {
     backgroundColor: colors.white,
-    borderRadius: 6,
-    padding: 24,
+    borderRadius: 2,
+    padding: 28,
     borderWidth: 1,
     borderColor: colors.line,
   },
@@ -230,28 +229,34 @@ const styles = StyleSheet.create({
     color: colors.ink,
     borderWidth: 1,
     borderColor: colors.line,
-    borderRadius: 4,
+    borderRadius: 2,
     paddingHorizontal: 14,
     paddingVertical: 12,
     backgroundColor: colors.paper,
   },
-  error: { fontFamily: fonts.bodyMedium, color: colors.accentDark, fontSize: 14 },
+  error: { fontFamily: fonts.bodyMedium, color: '#B3261E', fontSize: 14 },
   submitRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 6 },
-  submitAlt: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: colors.ink },
+  submitAlt: { backgroundColor: colors.accent },
   submit: {
     flexGrow: 1,
     flexBasis: 180,
     backgroundColor: colors.ink,
-    borderRadius: 999,
+    borderRadius: 2,
     paddingVertical: 15,
     alignItems: 'center',
   },
-  submitLabel: { fontFamily: fonts.bodyBold, color: colors.paper, fontSize: 16 },
+  submitLabel: {
+    fontFamily: fonts.mono,
+    color: colors.onDark,
+    fontSize: 14,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
   honeypot: { position: 'absolute', left: -10000, width: 1, height: 1, overflow: 'hidden' },
   sentBox: {
     marginTop: 24,
     padding: 24,
-    borderRadius: 6,
+    borderRadius: 2,
     backgroundColor: colors.paper,
     borderLeftWidth: 4,
     borderLeftColor: colors.accent,
@@ -259,6 +264,6 @@ const styles = StyleSheet.create({
   },
   sentTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.ink },
   sentBody: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.inkSoft },
-  sentLink: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent, marginTop: 4 },
+  sentLink: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink, textDecorationLine: 'underline', marginTop: 4 },
   hint: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, textAlign: 'center' },
 });

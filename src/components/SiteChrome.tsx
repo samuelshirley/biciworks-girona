@@ -1,16 +1,14 @@
+import { Image } from 'expo-image';
 import { Link, usePathname, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { links, shop } from '../content/site';
+import { links, nav, shop } from '../content/site';
 import { colors, fonts } from '../theme';
-import { Button, Container, useIsWide } from './ui';
+import { Button, Container, Rule, useIsWide } from './ui';
 
-const nav: { href: Href; label: string }[] = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
+const wordmark = require('../../assets/brand/wordmark-light.png');
+const boar = require('../../assets/brand/boar-light.png');
 
 export function Header() {
   const isWide = useIsWide();
@@ -19,23 +17,26 @@ export function Header() {
 
   return (
     <View style={styles.header} role="banner">
-      <Container style={styles.headerRow}>
-        <Link href="/" style={styles.logo} aria-label={`${shop.name} home`}>
-          {shop.name}
-          <Text style={styles.logoDot}>.</Text>
+      <Container style={[styles.headerRow, { height: isWide ? 84 : 68 }]}>
+        <Link href="/" aria-label={`${shop.name} home`}>
+          <Image
+            source={wordmark}
+            alt={shop.name}
+            contentFit="contain"
+            style={{ width: isWide ? 200 : 150, height: isWide ? 28 : 21 }}
+          />
         </Link>
 
         {isWide ? (
           <View style={styles.navRow} role="navigation">
             {nav.map((item) => (
               <Link
-                key={item.label}
-                href={item.href}
+                key={item.href}
+                href={item.href as Href}
                 style={[styles.navLink, pathname === item.href && styles.navLinkActive]}>
                 {item.label}
               </Link>
             ))}
-            <Button href={links.call} label="Call" />
           </View>
         ) : (
           <Pressable
@@ -52,15 +53,15 @@ export function Header() {
         <Container style={styles.mobileNav}>
           {nav.map((item) => (
             <Link
-              key={item.label}
-              href={item.href}
+              key={item.href}
+              href={item.href as Href}
               onPress={() => setOpen(false)}
-              style={[styles.mobileNavLink, pathname === item.href && styles.navLinkActive]}>
+              style={[styles.mobileNavLink, pathname === item.href && { color: colors.accent }]}>
               {item.label}
             </Link>
           ))}
-          <View style={{ marginTop: 12 }}>
-            <Button href={links.call} label="Give me a call" />
+          <View style={{ marginTop: 20 }}>
+            <Button href={links.whatsapp()} label="WhatsApp us" external />
           </View>
         </Container>
       )}
@@ -70,97 +71,111 @@ export function Header() {
 
 export function Footer() {
   const isWide = useIsWide();
-  const items = [
-    { label: `Mon–Fri ${shop.hours}, rain or shine` },
-    { label: shop.address, href: links.map as Href },
-    { label: shop.phoneDisplay, href: links.call as Href },
-    { label: 'WhatsApp', href: links.whatsapp() as Href },
-    { label: 'Instagram', href: shop.instagram as Href },
-  ];
   return (
     <View style={styles.footer} role="contentinfo">
       <Container>
-        <View style={[styles.footerRow, !isWide && { flexDirection: 'column', alignItems: 'flex-start' }]}>
-          <Text style={styles.footerLogo}>
-            {shop.name}
-            <Text style={styles.logoDot}>.</Text>
-          </Text>
-          <View style={[styles.footerItems, !isWide && { flexDirection: 'column', gap: 10 }]}>
-            {items.map((item) =>
-              item.href ? (
-                <Link key={item.label} href={item.href} style={styles.footerItem} target="_blank">
-                  {item.label}
-                </Link>
-              ) : (
-                <Text key={item.label} style={styles.footerItem}>
-                  {item.label}
-                </Text>
-              ),
-            )}
-          </View>
+        <Rule light style={{ marginBottom: 48, opacity: 0.5 }} />
+        <View style={[styles.footerRow, !isWide && { flexDirection: 'column', gap: 36 }]}>
+          <Image source={boar} alt="BiciWorks boar" contentFit="contain" style={{ width: 72, height: 69 }} />
+
+          <FooterCol title="Workshop">
+            <FooterLink href={links.map} label={shop.address} />
+          </FooterCol>
+
+          <FooterCol title="Hours">
+            {shop.hours.map((h) => (
+              <Text key={h.days} style={styles.footerText}>
+                {h.days}: {h.time}
+              </Text>
+            ))}
+          </FooterCol>
+
+          <FooterCol title="Contact">
+            <FooterLink href={links.call} label={shop.phoneDisplay} />
+            <FooterLink href={links.email} label={shop.email} />
+            <FooterLink href={links.whatsapp()} label="WhatsApp" />
+            <FooterLink href={shop.instagram} label={shop.instagramHandle} />
+          </FooterCol>
         </View>
         <Text style={styles.copyright}>
-          © {new Date().getFullYear()} {shop.name} · Bike workshop in {shop.city}
+          © {new Date().getFullYear()} {shop.name} Girona · Service & tuning · Custom builds
         </Text>
       </Container>
     </View>
   );
 }
 
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <View style={{ gap: 6, minWidth: 180 }}>
+      <Text style={styles.footerTitle}>{title}</Text>
+      {children}
+    </View>
+  );
+}
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  const external = href.startsWith('http');
+  return (
+    <Link href={href as Href} style={styles.footerText} target={external ? '_blank' : undefined}>
+      {label}
+    </Link>
+  );
+}
+
 const styles = StyleSheet.create({
-  header: {
-    backgroundColor: colors.paper,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.line,
-  },
+  header: { backgroundColor: colors.ink },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    height: 76,
   },
-  logo: {
-    fontFamily: fonts.display,
-    fontSize: 26,
-    color: colors.ink,
-    letterSpacing: -0.5,
-  },
-  logoDot: { color: colors.accent },
   navRow: { flexDirection: 'row', alignItems: 'center', gap: 32 },
   navLink: {
-    fontFamily: fonts.bodyMedium,
-    fontSize: 16,
-    color: colors.inkSoft,
+    fontFamily: fonts.mono,
+    fontSize: 13,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.onDarkMuted,
     paddingVertical: 6,
   },
   navLinkActive: {
-    color: colors.ink,
-    textDecorationLine: 'underline',
-    textDecorationColor: colors.accent,
+    color: colors.onDark,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.accent,
   },
   menuButton: { paddingVertical: 10, paddingHorizontal: 4 },
-  menuButtonText: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.ink },
-  mobileNav: { paddingBottom: 24 },
+  menuButtonText: {
+    fontFamily: fonts.mono,
+    fontSize: 14,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.onDark,
+  },
+  mobileNav: { paddingBottom: 28, paddingTop: 8 },
   mobileNavLink: {
     fontFamily: fonts.display,
-    fontSize: 28,
-    color: colors.ink,
-    paddingVertical: 10,
+    fontSize: 32,
+    color: colors.onDark,
+    paddingVertical: 8,
   },
-  footer: { backgroundColor: colors.ink, paddingVertical: 48 },
-  footerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 24,
+  footer: { backgroundColor: colors.ink, paddingTop: 64, paddingBottom: 40 },
+  footerRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 32 },
+  footerTitle: {
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    letterSpacing: 1.5,
+    textTransform: 'uppercase',
+    color: colors.accent,
+    marginBottom: 6,
   },
-  footerLogo: { fontFamily: fonts.display, fontSize: 24, color: colors.paper },
-  footerItems: { flexDirection: 'row', gap: 28, flexWrap: 'wrap' },
-  footerItem: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.paper },
+  footerText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 24, color: colors.onDark },
   copyright: {
-    fontFamily: fonts.body,
-    fontSize: 13,
-    color: colors.muted,
-    marginTop: 36,
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    letterSpacing: 1,
+    color: colors.onDarkMuted,
+    marginTop: 56,
+    textTransform: 'uppercase',
   },
 });
