@@ -3,7 +3,7 @@ import { Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-nat
 
 import { MapEmbed } from '../components/MapEmbed';
 import { Page } from '../components/Page';
-import { Body, Button, Container, Eyebrow, Heading, useIsWide } from '../components/ui';
+import { Body, Button, Container, Eyebrow, Heading, Photo, useIsWide } from '../components/ui';
 import { contact, links, shop } from '../content/site';
 import { colors, fonts } from '../theme';
 
@@ -20,6 +20,15 @@ export default function Contact() {
         <Heading level={1} style={{ maxWidth: 900 }}>
           {contact.intro}
         </Heading>
+      </Container>
+
+      <Container style={{ paddingBottom: isWide ? 72 : 48 }}>
+        <Photo
+          source={require('../../assets/images/wheel-truing.jpg')}
+          alt="Rasmus truing a wheel at the workbench"
+          style={{ aspectRatio: isWide ? 21 / 8 : 4 / 3 }}
+          position="top"
+        />
       </Container>
 
       <Container style={{ paddingBottom: isWide ? 112 : 72 }}>

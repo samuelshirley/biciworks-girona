@@ -1,3 +1,4 @@
+import { Image, type ImageSource } from 'expo-image';
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
 import {
@@ -75,6 +76,24 @@ export function Button({
         </Text>
       </Pressable>
     </Link>
+  );
+}
+
+export function Photo({
+  source,
+  alt,
+  style,
+  position = 'center',
+}: {
+  source: ImageSource | number;
+  alt: string;
+  style?: StyleProp<ViewStyle>;
+  position?: 'center' | 'top' | 'bottom' | 'left' | 'right';
+}) {
+  return (
+    <View style={[styles.photoFrame, style]}>
+      <Image source={source} alt={alt} contentFit="cover" contentPosition={position} style={StyleSheet.absoluteFill} transition={200} />
+    </View>
   );
 }
 
@@ -164,6 +183,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
     minHeight: 320,
+  },
+  photoFrame: {
+    minHeight: 320,
+    borderRadius: 4,
+    overflow: 'hidden',
+    backgroundColor: colors.paperDeep,
   },
   photoLabel: {
     fontFamily: fonts.bodyMedium,

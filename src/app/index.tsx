@@ -9,7 +9,7 @@ import {
   Container,
   Eyebrow,
   Heading,
-  PhotoPlaceholder,
+  Photo,
   StatementBand,
   useIsWide,
 } from '../components/ui';
@@ -87,7 +87,12 @@ export default function Home() {
       {/* Meet Rasmus */}
       <Container style={{ paddingVertical: isWide ? 112 : 72 }}>
         <View style={[styles.split, !isWide && styles.stack]}>
-          <PhotoPlaceholder caption="Rasmus working on a bike" style={styles.splitItem} />
+          <Photo
+            source={require('../../assets/images/rasmus-wrenching.jpg')}
+            alt="Rasmus working on an Argonaut in the stand"
+            position="right"
+            style={[styles.splitItem, { minHeight: isWide ? 480 : 300 }]}
+          />
           <View style={[styles.splitItem, { justifyContent: 'center' }]}>
             <Eyebrow>{home.meetTitle}</Eyebrow>
             <Heading>Professional mechanic since 2013.</Heading>
@@ -100,14 +105,28 @@ export default function Home() {
       {/* Community / Sunday sessions */}
       <View style={{ backgroundColor: colors.ink, paddingVertical: isWide ? 112 : 72 }}>
         <Container>
-          <Eyebrow color={colors.paperDeep}>Sunday sessions</Eyebrow>
-          <Text style={[styles.sunday, { fontSize: isWide ? 40 : 26, lineHeight: (isWide ? 40 : 26) * 1.25 }]}>
-            {statements.sundayRide}
-            {'\n'}
-            <Text style={{ color: colors.accent }}>{statements.sundaySession}</Text>
-          </Text>
-          <View style={{ marginTop: 36 }}>
-            <Button href={links.whatsapp('Hi Rasmus, can I join the Sunday ride?')} label="Ask about the next ride" variant="light" external />
+          <View style={[styles.split, !isWide && styles.stack, { alignItems: isWide ? 'center' : 'stretch' }]}>
+            <View style={styles.splitItem}>
+              <Eyebrow color={colors.paperDeep}>Sunday sessions</Eyebrow>
+              <Text style={[styles.sunday, { fontSize: isWide ? 38 : 26, lineHeight: (isWide ? 38 : 26) * 1.25 }]}>
+                {statements.sundayRide}
+                {'\n'}
+                <Text style={{ color: colors.accent }}>{statements.sundaySession}</Text>
+              </Text>
+              <View style={{ marginTop: 36 }}>
+                <Button
+                  href={links.whatsapp('Hi Rasmus, can I join the Sunday ride?')}
+                  label="Ask about the next ride"
+                  variant="light"
+                  external
+                />
+              </View>
+            </View>
+            <Photo
+              source={require('../../assets/images/sunday-ride.jpg')}
+              alt="Rasmus leading a group gravel ride"
+              style={[styles.splitItem, { minHeight: isWide ? 620 : 420 }]}
+            />
           </View>
         </Container>
       </View>

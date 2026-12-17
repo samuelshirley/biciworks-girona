@@ -7,7 +7,7 @@ import {
   Container,
   Eyebrow,
   Heading,
-  PhotoPlaceholder,
+  Photo,
   StatementBand,
   useIsWide,
 } from '../components/ui';
@@ -46,7 +46,7 @@ export default function About() {
                 <Text style={styles.meta}>{chapter.meta}</Text>
                 <Body>{chapter.body}</Body>
               </View>
-              <PhotoPlaceholder caption={chapter.photo} style={[styles.splitItem, { minHeight: 420 }]} />
+              <Photo source={chapter.photo} alt={chapter.photoAlt} style={[styles.splitItem, { minHeight: isWide ? 560 : 420 }]} />
             </View>
           </Container>
         );
@@ -61,7 +61,7 @@ export default function About() {
               {p}
             </Body>
           ))}
-          <PhotoPlaceholder caption={about.craft.photo} style={{ marginTop: 40 }} />
+          <Photo source={about.craft.photo} alt={about.craft.photoAlt} style={{ marginTop: 40, aspectRatio: 3 / 2 }} />
         </Container>
       </View>
 
