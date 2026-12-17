@@ -7,19 +7,21 @@ PROJECT="biciworks-girona-xbh2"
 SCOPE="samuelshirleys-projects"
 VERCEL="npx --yes vercel@latest"
 
-$VERCEL whoami >/dev/null 2>&1 || $VERCEL login
+echo "Checking Vercel login..."
+$VERCEL whoami || $VERCEL login
 
-read -rsp "Paste the Resend API key (input hidden): " KEY
+read -rsp "Paste the Resend API key (input hidden): " KEY </dev/tty
 echo
 [[ "$KEY" == re_* ]] || { echo "That doesn't look like a Resend key (should start with re_)." >&2; exit 1; }
 
 WORKDIR="$(mktemp -d)"
 trap 'rm -rf "$WORKDIR"' EXIT
 cd "$WORKDIR"
-$VERCEL link --yes --project "$PROJECT" --scope "$SCOPE" >/dev/null
+echo "Linking to $PROJECT..."
+$VERCEL link --yes --project "$PROJECT" --scope "$SCOPE"
 
-$VERCEL env rm RESEND_API_KEY production --yes --scope "$SCOPE" >/dev/null 2>&1 || true
-printf '%s' "$KEY" | $VERCEL env add RESEND_API_KEY production --sensitive --scope "$SCOPE" >/dev/null
+$VERCEL env rm RESEND_API_KEY production --yes 2>/dev/null || true
+printf '%s' "$KEY" | $VERCEL env add RESEND_API_KEY production
 unset KEY
 
-echo "RESEND_API_KEY is set on $PROJECT (production). Tell Claude it's done."
+echo "Done: RESEND_API_KEY is set on $PROJECT (production). Tell Claude it's done."
